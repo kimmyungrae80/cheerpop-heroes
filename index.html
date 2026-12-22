@@ -80,7 +80,7 @@ h2{margin:16px 0 6px;font-size:19px;font-weight:400;color:var(--gold);text-align
 #epPos i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
 #epPos i.op{background:#fff}#epPos i.dn{background:var(--gold)}#epPos i.on{width:22px;border-radius:5px;outline:2px solid #fff;outline-offset:1px}
 .epnav button:disabled{opacity:.35}
-#eps{position:relative;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 10px;touch-action:pan-x pan-y;scrollbar-width:none;overscroll-behavior-x:contain}
+#eps{position:relative;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 10px;touch-action:pan-x pan-y;scrollbar-width:none;overscroll-behavior-x:contain;overflow-y:hidden;transition:height .2s}
 #eps::-webkit-scrollbar{display:none}
 .epc{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:#13296e;border-radius:20px;padding:10px;text-align:left;border:3px solid transparent}
 .epc.cur{border-color:var(--gold)}
@@ -88,7 +88,7 @@ h2{margin:16px 0 6px;font-size:19px;font-weight:400;color:var(--gold);text-align
 .epc.lock .eimg{filter:blur(4px) brightness(.45);cursor:default}
 .epc h3{margin:8px 2px 6px;font-size:18px;font-weight:400;color:#fff}
 .epc h3 span{color:var(--gold)}
-.epc h3 em{font-style:normal;font-size:14px;background:var(--green);border-radius:8px;padding:1px 8px;margin-left:6px}
+.epc h3 em{font-style:normal;white-space:nowrap;display:inline-block;font-size:14px;background:var(--green);border-radius:8px;padding:1px 8px;margin-left:6px}
 .epc .lv button{padding:6px 4px}
 #sart{flex:1 1 auto;min-height:0;display:block;margin:calc(env(safe-area-inset-top,0px) + 62px) auto 26px;width:min(560px,100%);object-fit:cover;object-position:top;border-radius:20px;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 #face{position:absolute;top:-36px;left:12px;width:66px;height:66px;border-radius:50%;border:4px solid #fff;object-fit:cover;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.3)}
@@ -1419,7 +1419,8 @@ function menu(){
 }
 function epPosUpd(){const el=$('eps'),cs=[...el.children];if(!cs.length)return;const bi=Math.round(el.scrollLeft/Math.max(1,cs[0].clientWidth+12));
   $('epPos').innerHTML=EPS.map((_,e)=>{const ids=LEVELS.map((l,i)=>l.ep===e+1?i:-1).filter(i=>i>=0),op=lvlOpen(ids[0]),dn=ids.every(i=>prog.best[i]>0);return `<i class="${dn?'dn':op?'op':''} ${e===bi?'on':''}"></i>`}).join('');
-  $('epPos').setAttribute('aria-label',`에피소드 ${bi+1} / ${EPS.length}`);$('epPrev').disabled=bi===0;$('epNext').disabled=bi>=cs.length-1}
+  $('epPos').setAttribute('aria-label',`에피소드 ${bi+1} / ${EPS.length}`);$('epPrev').disabled=bi===0;$('epNext').disabled=bi>=cs.length-1;
+  const cc=cs[Math.max(0,Math.min(cs.length-1,bi))];if(cc&&cc.offsetHeight)el.style.height=(cc.offsetHeight+12)+'px'}
 function epGo(d){const el=$('eps'),w=(el.firstElementChild?el.firstElementChild.clientWidth:200)+12;el.scrollBy({left:d*w,behavior:RM?'auto':'smooth'})}
 function learn(){
   const hi=HEROES[hero].mascot?0:hero,ms=[['left','T자','팔을 옆으로 쭉!'],['down','로우V','팔을 아래로 V!'],['up','하이V','팔을 위로 V!'],['right','터치다운','두 팔을 하늘로!']];
